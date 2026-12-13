@@ -1,0 +1,35 @@
+ANDROID BUILD PREFLIGHT FAILED: install the missing toolchain components above
+FAIL: JDK 17 — openjdk version "21.0.12.1" 2026-08-18; detected major=21
+PASS: JAVA_HOME or PATH Java — /usr/bin/java
+FAIL: Android SDK root — ANDROID_SDK_ROOT / ANDROID_HOME is not set
+FAIL: Android SDK Platform 37 — Android SDK root unavailable
+FAIL: Android Build Tools 36.0.0 — Android SDK root unavailable
+INFO: Android platform-tools (adb) — Android SDK root unavailable
+PASS: Gradle wrapper — /mnt/data/zfq_phase10_work/ZULFIQAR-E-SPORTS-ANDROID/gradlew; executable=True
+PASS: Gradle wrapper pinned to 9.7.0 — /mnt/data/zfq_phase10_work/ZULFIQAR-E-SPORTS-ANDROID/gradle/wrapper/gradle-wrapper.properties
+INFO: Gradle distribution cache — /home/oai/.gradle/wrapper/dists/gradle-9.7.0-bin
+INFO: Connected Android device — No adb device/emulator currently connected
+WROTE: build/ci-evidence/android-build-preflight.json
+Downloading https://services.gradle.org/distributions/gradle-9.7.0-bin.zip
+
+Exception in thread "main" java.net.UnknownHostException: services.gradle.org
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:567)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at java.base/sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304)
+	at java.base/sun.net.NetworkClient.doConnect(NetworkClient.java:178)
+	at java.base/sun.net.www.http.HttpClient.openServer(HttpClient.java:539)
+	at java.base/sun.net.www.http.HttpClient.openServer(HttpClient.java:644)
+	at java.base/sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:265)
+	at java.base/sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:378)
+	at java.base/sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196)
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1260)
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1146)
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1075)
+	at java.base/sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181)
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1707)
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1632)
+	at java.base/sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:223)
+	at org.gradle.wrapper.Install.forceFetch(SourceFile:2)
+	at org.gradle.wrapper.Install$1.call(SourceFile:8)
+	at org.gradle.wrapper.GradleWrapperMain.main(SourceFile:67)

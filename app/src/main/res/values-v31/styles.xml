@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Zulfiqar" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:statusBarColor">#08090C</item>
+        <item name="android:navigationBarColor">#08090C</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowBackground">@color/zfq_icon_background</item>
+        <item name="android:windowSplashScreenBackground">@color/zfq_icon_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/zfq_emblem</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/zfq_icon_background</item>
+    </style>
+</resources>

@@ -1,0 +1,18 @@
+{
+  "product": "ZULFIQAR E SPORTS",
+  "packageName": "ZULFIQAR-E-SPORTS-SERVER-SOURCE.zip",
+  "packageVersion": "1.3.0",
+  "apiVersion": "1.3.0",
+  "dataContractVersion": 3,
+  "assetPath": "server/ZULFIQAR-E-SPORTS-SERVER-SOURCE.zip",
+  "sizeBytes": 116151,
+  "sha256": "e1cb513458950b3334b20bad7aa14ce0c0a0de7c49326651af9860f7de8000dd",
+  "deploymentProfile": "hosted-docker-or-direct-tls-v1",
+  "publicHostingReady": true,
+  "recordSynchronizationEnabled": false,
+  "deviceAuthorization": "OWNER_APPROVED_PER_INSTALLATION",
+  "securityDatabaseSchemaVersion": 3,
+  "recordSynchronizationEnabledByAndroidRelease": false,
+  "recordSynchronizationEnabledByServerRelease": false,
+  "syncLedgerSchemaVersion": 3
+}

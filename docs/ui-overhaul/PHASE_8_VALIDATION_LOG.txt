@@ -1,0 +1,538 @@
+PASS: Kotlin Lone Wolf 1V1 and 2V2 layouts, manual winner, no-Booyah rule, reports and negative cases (34 assertions)
+== test_phase4_br_team_slots.py ==
+PASS: Solo, Duo and Squad are the only supported BR formats
+PASS: Duo maps 48 player positions into 24 two-member teams
+PASS: Squad maps 48 player positions into 12 four-member teams
+PASS: Each slot stores its team number and member position
+PASS: New record stores explicit BR mode and format
+PASS: Room database advances non-destructively through schema 12
+PASS: Repository creates the exact slot layout from selected mode and format
+PASS: Tournament creation exposes Solo, Duo and Squad choices
+PASS: Team editor uses grouped lazy team sections
+PASS: Team groups are precomputed from current slot state
+PASS: Solo-only CSV and finalization are guarded from Duo/Squad
+PASS: Replacement still uses canonical existing player slots
+PASS: Backup stores tournament mode and format
+PASS: Backup stores and restores slot team mapping
+PASS: Backup validator verifies deterministic mode-specific team grouping
+PASS: Legacy backup schemas 7 through 11 remain supported
+PASS: Migration preserves existing rows as BR/SOLO with all 48 slots
+
+BR team-slot contract: 17/17 checks passed
+== test_phase6_cs_mode.py ==
+PASS: CS exposes exactly 1v1, 2v2, 3v3 and 4v4
+PASS: Every CS format creates two fixed-size teams
+PASS: Shared slot dispatcher handles BR and CS independently
+PASS: Tournament creation presents all CS formats and Lone Wolf formats
+PASS: CS editor uses exact format capacity and team grouping
+PASS: CS outcome requires complete roster and exactly one Booyah winner
+PASS: CS winner persistence records winner and runner-up in existing team rows
+PASS: ViewModel exposes CS outcome and winner action
+PASS: CS result selection is separate from BR points
+PASS: CS ranking has separate finalize/reopen/archive workflow
+PASS: Result validator rejects BR points in CS reports
+PASS: PNG and PDF exporters dispatch CS team report
+PASS: MainActivity routes CS to dedicated match result and ranking
+PASS: Backup validator uses mode-specific CS layout and capacity
+PASS: Server sync refuses unsupported team-mode data rather than dropping outcomes
+PASS: Record list DTO exposes dynamic capacity and CS completion
+PASS: Home and record cards show selected format capacity
+PASS: Lifetime leaderboard remains BR Solo only
+PASS: CS does not require a database schema bump
+PASS: CS remains local-first with encrypted backup notice
+PASS: CS and all BR cards avoid fixed 48-player UI counts
+PASS: Record list query is extractable for SQLite validation
+PASS: SQLite list query: CS 1V1 capacity and winner completion
+PASS: SQLite list query: CS 2V2 capacity and winner completion
+PASS: SQLite list query: CS 3V3 capacity and winner completion
+PASS: SQLite list query: CS 4V4 capacity and winner completion
+PASS: SQLite list query: complete CS roster without Booyah stays incomplete
+PASS: SQLite list query: BR Solo requires 48 stats, unique positions and one Booyah
+PASS: SQLite list query: BR Duo remains incomplete until all team placements exist
+PASS: SQLite list query: BR Duo ready requires complete placements and one Booyah
+
+Phase 6 CS integration regression: 30/30 checks passed
+== test_phase7_lone_wolf.py ==
+PASS: Lone Wolf exposes exactly 1v1 and 2v2
+PASS: 1v1 creates two one-member teams
+PASS: 2v2 creates two two-member teams
+PASS: Shared dispatcher handles Lone Wolf independently
+PASS: Tournament creation offers Lone Wolf formats
+PASS: Record creation persists exact Lone Wolf mode and format
+PASS: Editor groups slots by team and hides BR bulk statistics
+PASS: Outcome requires all unique player IDs and valid unique UIDs
+PASS: Outcome requires two teams and manual 1/2 placements
+PASS: Lone Wolf outcome rejects CS Booyah flags
+PASS: Winner selection persists winner and runner-up without Booyah
+PASS: ViewModel exposes Lone Wolf result state and winner action
+PASS: Dedicated match-result screen selects manual winner
+PASS: Dedicated ranking screen supports lifecycle controls
+PASS: Finalization validates Lone Wolf outcome separately
+PASS: Final report validates team membership and forbids scoring values
+PASS: MainActivity routes Lone Wolf result and ranking screens
+PASS: Home, records and results cards display readable LONE WOLF label
+PASS: PNG report has Lone Wolf-specific winner label
+PASS: PDF report distinguishes admin-selected winner
+PASS: Backup validator supports Lone Wolf team slots and placements
+PASS: Lifetime leaderboard excludes all non-BR-Solo records
+PASS: Record list query is extractable for SQLite validation
+PASS: SQLite query: Lone Wolf 1V1 capacity and manual winner complete
+PASS: SQLite query: Lone Wolf 2V2 capacity and manual winner complete
+PASS: SQLite query: complete Lone Wolf roster without winner remains incomplete
+PASS: SQLite query: Lone Wolf record with CS Booyah remains incomplete
+PASS: SQLite query: Lone Wolf requires exact 1st/2nd placements
+
+Phase 7 Lone Wolf integration: 28/28 checks passed
+== test_phase2_branding.py ==
+PASS: Application ID remains com.zulfiqaresports.app
+PASS: App version is 0.31.0-major-scoring / code 31
+PASS: Minimum supported Android API remains 26
+PASS: Manifest uses ZULFIQAR E SPORTS label
+PASS: Manifest references regular and round ZFQ launcher icons
+PASS: Room is at schema version 12 through the shared constant
+PASS: All explicit Room migrations 1→12 remain present
+PASS: Destructive Room migration fallback remains absent
+PASS: Owner-supplied original artwork is retained
+PASS: Transparent emblem source is present
+PASS: Android drawable is byte-identical to transparent brand source
+PASS: Redundant duplicate transparent logo is removed
+PASS: Optimized 512px transparent UI emblem is bundled
+PASS: Full-resolution source emblem remains available for print-quality reports
+PASS: mdpi launcher and round icons have 48px dimensions
+PASS: mdpi launcher variants are byte-identical
+PASS: hdpi launcher and round icons have 72px dimensions
+PASS: hdpi launcher variants are byte-identical
+PASS: xhdpi launcher and round icons have 96px dimensions
+PASS: xhdpi launcher variants are byte-identical
+PASS: xxhdpi launcher and round icons have 144px dimensions
+PASS: xxhdpi launcher variants are byte-identical
+PASS: xxxhdpi launcher and round icons have 192px dimensions
+PASS: xxxhdpi launcher variants are byte-identical
+PASS: Adaptive ic_launcher.xml resolves to ZFQ background and foreground
+PASS: Adaptive ic_launcher_round.xml resolves to ZFQ background and foreground
+PASS: Legacy launch background uses the ZFQ emblem
+PASS: Pre-Android 12 theme references branded launch background
+PASS: Android 12+ splash theme uses branded emblem
+PASS: ZFQ palette preserves AMOLED black, crimson and gold
+PASS: Home navigation chrome uses optimized official UI emblem
+PASS: Home screen displays shared BrandHeader
+PASS: Settings hub stays operational and brand art remains on dedicated About page
+PASS: About screen uses optimized official ZFQ UI emblem
+PASS: PNG result export uses full-resolution ZFQ emblem
+PASS: PDF result export uses full-resolution ZFQ emblem
+PASS: All Android XML resources parse (8 files)
+
+Phase 2 branding/UI validation: 37/37 passed
+== test_migration_7_8.py ==
+test_adds_snapshot_columns (__main__.Migration78Tests.test_adds_snapshot_columns) ... ok
+test_backfills_existing_assignment (__main__.Migration78Tests.test_backfills_existing_assignment) ... ok
+test_empty_slot_remains_without_identity (__main__.Migration78Tests.test_empty_slot_remains_without_identity) ... ok
+test_new_slot_can_store_assignment_snapshot (__main__.Migration78Tests.test_new_slot_can_store_assignment_snapshot) ... ok
+test_player_history_query_uses_identity_at_record (__main__.Migration78Tests.test_player_history_query_uses_identity_at_record) ... ok
+test_profile_edit_does_not_rewrite_historical_snapshot (__main__.Migration78Tests.test_profile_edit_does_not_rewrite_historical_snapshot) ... ok
+test_record_slot_query_prefers_saved_identity (__main__.Migration78Tests.test_record_slot_query_prefers_saved_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.003s
+
+OK
+== test_migration_8_9.py ==
+PASS: migration 8->9 preserves existing records, defaults new records ACTIVE, and supports lock/archive/restore/reopen
+== test_phase5_migration_backup_recovery.py ==
+test_actual_room_sql_migrates_existing_rows_through_schema_twelve (__main__.Phase5MigrationAndRecoveryTests.test_actual_room_sql_migrates_existing_rows_through_schema_twelve) ... ok
+test_database_integrity_is_checked_before_snapshot_and_before_restore_commit (__main__.Phase5MigrationAndRecoveryTests.test_database_integrity_is_checked_before_snapshot_and_before_restore_commit) ... ok
+test_restore_audit_failure_cannot_mask_successful_restore (__main__.Phase5MigrationAndRecoveryTests.test_restore_audit_failure_cannot_mask_successful_restore) ... ok
+test_restore_preserves_sync_journal_state_instead_of_requeueing_errors (__main__.Phase5MigrationAndRecoveryTests.test_restore_preserves_sync_journal_state_instead_of_requeueing_errors) ... ok
+test_restore_safety_snapshot_is_enforced_in_repository_not_only_ui (__main__.Phase5MigrationAndRecoveryTests.test_restore_safety_snapshot_is_enforced_in_repository_not_only_ui) ... ok
+test_room_migration_chain_is_complete_and_registered (__main__.Phase5MigrationAndRecoveryTests.test_room_migration_chain_is_complete_and_registered) ... ok
+test_schema_eight_identity_snapshots_are_not_replaced_by_current_registry (__main__.Phase5MigrationAndRecoveryTests.test_schema_eight_identity_snapshots_are_not_replaced_by_current_registry) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.007s
+
+OK
+== test_phase5_br_team_scoring.py ==
+PASS: Duo and Squad capacity remains 48 players (24×2 / 12×4)
+PASS: Team placement points scale is 24→1 for Duo and 12→1 for Squad
+PASS: All member kills are aggregated as one team kill total
+PASS: One +2 Booyah bonus is applied at team level
+PASS: Team ties share the same rank
+PASS: Final team result requires all 48 unique players and UIDs
+PASS: Final team result requires every member kill and unique placement
+PASS: Exactly one Booyah team at placement one is required
+PASS: Solo finalization still uses the unchanged Solo calculator
+PASS: ViewModel does not run Solo ranking engine on Duo/Squad records
+PASS: Individual elimination and Booyah writes are blocked on team formats
+PASS: Duo/Squad placements and Booyah are saved transactionally and audited
+PASS: Team kills use the existing player-slot save queue
+PASS: Team match-entry page dispatches separately from Solo entry
+PASS: Team entry and ranking use lazy team lists
+PASS: Team report model carries member and team point breakdowns
+PASS: Team report validator verifies team sizes, UIDs and totals
+PASS: PNG and PDF renderers support dedicated team reports
+PASS: Team result rows persist in non-destructive Room schema 12 migration
+PASS: Backups include team rows and reconstruct them from schemas 7–11
+PASS: Match list progress counts Duo/Squad member kills
+PASS: Solo-only CSV bulk writes reject team formats at repository boundary
+
+BR team scoring contract: 22/22 passed
+== test_phase6_contract.py ==
+PASS: Phase 6 static contract checks (Room, lifecycle, CSV, queue, backup, secured optional connection)
+== test_phase7_backup_contract.py ==
+PASS: WorkManager dependency pinned to 2.12.0
+PASS: Version code/name updated to 31 / 0.31.0-major-scoring
+PASS: Work scheduling supports daily and weekly intervals
+PASS: Unique periodic work prevents duplicate schedules
+PASS: Unique one-time backup uses KEEP
+PASS: Automatic backup worker has no network dependency
+PASS: Automatic backup worker preserves coroutine cancellation
+PASS: Audit logging does not swallow coroutine cancellation
+PASS: Keystore encrypts auto passphrase with AES-GCM
+PASS: Keystore wrapper wipes encrypted intermediate buffers
+PASS: Auto files are stored in noBackupFilesDir
+PASS: Pending file is only committed after validation
+PASS: Backup read-back is checksum verified
+PASS: Failed pending backup is discarded
+PASS: Retention keeps seven verified snapshots
+PASS: Restore scans older snapshots when newest is invalid
+PASS: Repository enforces a verified safety snapshot before every restore
+PASS: AppRuntime wires the mandatory automatic rollback snapshot
+PASS: Portable export is reopened and validated
+PASS: Portable inspect wipes encrypted input and invalid decoded rows
+PASS: Backup codec wipes plaintext and cryptographic intermediate buffers
+PASS: Automatic restore wipes encrypted file bytes after inspection
+PASS: Queued status is set before enqueue to avoid status race
+PASS: README documents live database encryption limitation
+PASS: Screen capture protection is enabled
+PASS: Android auto backup is disabled to avoid copying private app state
+PASS: App INTERNET access uses scoped network security config
+PASS: Backup UI explains install-bound auto backups
+PASS: Backup UI distinguishes portable encrypted backups
+
+Result: 29/29 checks passed
+== test_phase7_emulator_ci.py ==
+PASS: AndroidJUnitRunner is configured
+PASS: Compose UI instrumentation dependency is pinned through BOM
+PASS: AndroidX test runner uses stable 1.7.0
+PASS: AndroidX JUnit extension uses stable 1.3.0
+PASS: CI boots an API 36 Google APIs emulator
+PASS: CI executes connected Android instrumentation tests
+PASS: CI preserves emulator test evidence
+PASS: Smoke tests assert the primary Home workflow
+PASS: Smoke tests verify private screen flag
+PASS: Smoke tests cover local DB and backup navigation
+PASS: Instrumented tests do not attempt record synchronization
+PASS: Phase 9 release identity is consistent
+
+Result: 12/12 checks passed
+== test_phase8_backup_runtime_ci.py ==
+PASS: Android minimum API remains 26 (Android 8.0+)
+PASS: Phase 9 Android version name and code are aligned
+PASS: Server device registration uses Phase 9 app identity
+PASS: About screen displays Phase 9 release
+PASS: Settings screen displays Phase 9 release
+PASS: README identifies Phase 9 release
+PASS: API 36 emulator CI remains enabled
+PASS: API 26 minimum-device emulator CI is added
+PASS: Minimum API job runs full Android instrumentation suite
+PASS: API 26 emulator test evidence is uploaded
+PASS: Portable backup performs authenticated-encryption round trip
+PASS: Wrong passphrases are rejected and cleared
+PASS: Ciphertext tampering is rejected
+PASS: Unsafe archive paths are rejected
+PASS: Pending automatic files stay invisible until commit
+PASS: Automatic backup retention is exercised on device
+PASS: Automatic passphrase uses Android Keystore envelope
+PASS: Backup screen recovery explanation is included in UI smoke tests
+PASS: Android and Server record-sync release gates remain OFF
+\nResult: 19/19 checks passed
+== test_phase8_performance_and_features.py ==
+PASS: Room schema version has one constant source
+PASS: Local database page displays actual schema constant
+PASS: Player count is queried as a scalar
+PASS: Record count is queried as a scalar
+PASS: Local storage no longer collects full player/record viewmodel lists
+PASS: Optional feature store persists three manageable tools
+PASS: Feature manager documents protected core and non-destructive disable
+PASS: Feature manager is reachable from Settings
+PASS: Server shortcut is conditional in both Settings and More
+PASS: CSV controls are hidden when CSV module is disabled
+PASS: Scheduled backups are cancellable and optional UI is gated
+PASS: Portable encrypted backup stays outside optional section
+PASS: Compact cramped player rows have been removed
+PASS: Player rows keep comfortable spacing and readable text
+PASS: Backup status scans the snapshot directory once
+PASS: Scoring rules page describes all three modes
+
+Phase 8 performance/features checks: 16/16 passed
+== test_server_package_bundle.py ==
+PASS: Server source archive is bundled inside Android app assets
+PASS: Package manifest identifies the bundled asset
+PASS: Bundled package and metadata have matching byte count
+PASS: Bundled package SHA-256 matches the package manifest
+PASS: Exporter checks expected byte count and SHA-256
+PASS: Package exporter validates to a temporary file before writing destination
+PASS: Package is copied in bounded buffers
+PASS: Server screen provides Android document export picker
+PASS: Server ZIP export is performed away from the main thread
+PASS: Successful package export is written to activity history
+PASS: Server management UI labels the in-app downloadable package
+PASS: Hosted server profile is advertised with explicit HTTPS/proxy requirements
+PASS: Record synchronization remains explicitly disabled
+PASS: Server ZIP CRC is valid and includes local, hosted, Docker and Termux files
+PASS: No runtime databases, secrets, backups, caches or signing files are bundled
+PASS: Official ZFQ brand art remains in dedicated About and home chrome
+
+Server package bundle validation: 16/16 passed
+== test_server_connection_phase2.py ==
+PASS: remote HTTP rejected; only HTTPS remote or same-phone loopback allowed
+PASS: health handshake measures server response latency
+PASS: authenticated server monitoring endpoint is queried
+PASS: monitoring parses both database states and provider queue counters
+PASS: server page offers monitoring refresh and health details
+PASS: hosted domain guidance appears in server management UI
+PASS: monitoring loads after sign-in and endpoint switch clears old status
+PASS: app record synchronization release gate stays OFF
+PASS: Server ZIP stays inside Android app at v1.3.0
+
+Phase 2 Android server integration checks: 9/9 passed
+== test_phase3_device_authorization.py ==
+PASS: Current Android release is 0.31.0-major-scoring / code 31
+PASS: Installation identity is a random UUID, not Android hardware ID
+PASS: Device token uses SecureRandom 32-byte entropy
+PASS: Device token is stored via existing encrypted secret store
+PASS: Sign-out retains installation token and endpoint switch clears it
+PASS: Connection handshake rejects Phase 2 server API versions below 1.3.0
+PASS: Device registration / status / Owner approve-revoke client calls exist
+PASS: Sync client binds device ID and device token header
+PASS: Android record sync gate remains explicitly OFF
+PASS: Settings UI exposes pending request and Owner-only approve/revoke
+PASS: Revocation requires confirmation dialog
+PASS: Main Activity never claims device approval enables sync in this release
+PASS: Embedded server package is 1.3.0 and API remains 1.3.0
+PASS: Embedded server contains installation registration API
+PASS: Server security schema is version 3 and stores token hash only
+PASS: Server compares device token hashes in constant time
+PASS: Only Owner can list, approve and revoke devices
+PASS: Server enforces installation authorization on push, pull and snapshots
+PASS: Server release gate state is read and displayed separately from the app gate
+PASS: Server release gate is OFF and returns RECORD_SYNC_DISABLED
+PASS: No runtime DB, .env or private key shipped in bundled server ZIP
+PASS: Embedded server archive CRC passes
+PASS: Embedded server package exact size and SHA-256 match manifest
+PASS: Exporter verifies current package size and SHA-256
+
+Phase 3 device authorization validation: 24/24 passed
+== test_phase4_ledger_integrity.py ==
+PASS: Android app version is 0.31.0-major-scoring / code 31
+PASS: Bundled server package version is 1.3.0 while API remains 1.3.0
+PASS: Manifest declares sync ledger schema version 3
+PASS: Android Room schema is 12 with non-destructive Duo/Squad scoring migration
+PASS: Server ledger schema is version 3
+PASS: Migration 3 recreates entity-head insert guard
+PASS: Corrected insert trigger only guards genuinely new heads
+PASS: Schema regression covers v2 trigger migration and UPSERT
+PASS: Ledger runtime test advances an existing entity to version 2
+PASS: Refresh extends access expiry monotonically
+PASS: Server record-sync release gate remains OFF
+PASS: Embedded server archive CRC passes
+
+Phase 4 ledger integrity validation: 12/12 passed
+== test_phase5_integrated_ci.py ==
+PASS: Android release version is 0.31.0-major-scoring / code 31
+PASS: Android CI uses the declared JDK 17 toolchain
+PASS: Android installation-registration payload reports current app release
+PASS: About and Settings display the same current Android release
+PASS: Android CI runs unit tests and assembles the debug APK
+PASS: Android CI uploads the generated debug APK as an artifact
+PASS: Integrated workflow has an independent bundled-server job
+PASS: CI tests the exact server archive embedded in app assets
+PASS: CI verifies ZIP CRC and rejects traversal/symlink members before extraction
+PASS: CI installs dependency declarations from the extracted bundled server
+PASS: CI runs the complete backend pytest suite with native dependencies and retains JUnit evidence
+PASS: Embedded release manifest still matches server package 1.3.0 / API 1.3.0
+PASS: Android record-sync gate remains OFF
+PASS: Bundled server ZIP is CRC-valid and contains app, tests and requirements
+PASS: Server record-sync release gate remains OFF
+PASS: Native asynchronous SQLite driver remains explicitly declared
+
+Phase 5 integrated CI validation: 16/16 passed
+== test_phase6_release_ci.py ==
+PASS: Android Phase 9 version is 0.31.0-major-scoring / code 31
+PASS: About and Settings display the current Phase 9 version
+PASS: Installation registration reports the current Phase 9 version
+PASS: Workflow invokes APK verifier after app build
+PASS: Workflow uploads APK SHA-256 and verification JSON
+PASS: Workflow has read-only contents permissions and concurrency cancellation
+PASS: APK verifier checks APK CRC and rejects duplicate ZIP entries
+PASS: APK verifier compares embedded Server ZIP byte-for-byte
+PASS: APK verifier compares embedded Server manifest byte-for-byte
+PASS: APK verifier compares compiled aapt package/version metadata with Gradle
+PASS: APK verifier creates SHA-256 and machine-readable evidence sidecars
+PASS: Companion Server remains package 1.3.0 / API 1.3.0
+PASS: Both record-sync release gates remain OFF
+PASS: Backend CI checks dependency consistency before pytest
+PASS: README first-open instructions identify the Phase 9 source
+
+Phase 9 release CI validation: 15/15 passed
+== test_android_contract_parity.py ==
+PASS: test_android_change_journal_serializes_each_contract_v3_field
+PASS: test_android_pull_adapter_applies_lifecycle_and_identity_snapshots
+PASS: test_android_api_client_sends_and_checks_contract_v3
+PASS: test_shared_contract_v3_schema_matches_android_entity_field_sets
+
+Result: 4/4 checks passed
+== test_phase6_release_artifact_verifier.py ==
+test_compiled_apk_version_mismatch_is_rejected (__main__.AndroidApkVerifierTests.test_compiled_apk_version_mismatch_is_rejected) ... ok
+test_exact_embedded_server_and_compiled_android_identity_are_accepted (__main__.AndroidApkVerifierTests.test_exact_embedded_server_and_compiled_android_identity_are_accepted) ... ok
+test_missing_dex_is_rejected (__main__.AndroidApkVerifierTests.test_missing_dex_is_rejected) ... ok
+test_missing_server_manifest_is_rejected (__main__.AndroidApkVerifierTests.test_missing_server_manifest_is_rejected) ... ok
+test_modified_embedded_server_package_is_rejected (__main__.AndroidApkVerifierTests.test_modified_embedded_server_package_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 3.398s
+
+OK
+== test_ui_stability_and_assets.py ==
+PASS: Activity enables edge-to-edge window layout
+PASS: Custom and Scaffold destinations respect system bars, cutouts and keyboard
+PASS: Scaffold screens rely on Material 3 insets without double-padding
+PASS: Activity resizes for the on-screen keyboard
+PASS: Every destination has a main UI route (27 destinations)
+PASS: Compose text sizes and line heights are not below 11sp
+PASS: New-player-in-slot form uses saveable field state
+PASS: All new-player identity inputs restore together
+PASS: Original and transparent official logo assets are present
+PASS: Android runtime emblem matches canonical transparent art exactly
+PASS: Transparent emblem keeps full-size alpha artwork
+PASS: mdpi launcher asset is 48x48
+PASS: hdpi launcher asset is 72x72
+PASS: xhdpi launcher asset is 96x96
+PASS: xxhdpi launcher asset is 144x144
+PASS: xxxhdpi launcher asset is 192x192
+PASS: Adaptive icon XML parses: src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+PASS: Adaptive icon XML parses: src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+PASS: No app-coding/app-txt/app-fazol scratch files remain
+PASS: Gradle wrapper has owner execute permission
+
+Result: 20 passed, 0 failed
+== test_ui_design_system_phase2.py ==
+PASS: AMOLED background and brand palette are centralized
+PASS: Semantic success, warning, error and info colors exist
+PASS: Shared spacing defines a 48dp target and 54dp primary action
+PASS: Shared corner shapes are centralized
+PASS: Material typography is configured centrally
+PASS: Page, section and primary/secondary action components exist
+PASS: Navigation cards, metrics, status badge and confirmation dialog exist
+PASS: Home screen uses the common primary action and metric cards
+PASS: Page architecture preserves BR/CS/Lone Wolf boundaries
+PASS: Phase boundaries explicitly defer modes and database migrations
+
+Phase 2 design-system contract: 10/10 checks passed
+== test_phase3_navigation.py ==
+Phase 3 navigation checks passed: 27 registered destinations, 5 root tabs, saved back stack, More hub and transient-state cleanup.
+== test_phase9_source_packaging.py ==
+test_archive_verifier_rejects_duplicate_members (__main__.AndroidSourcePackagerTests.test_archive_verifier_rejects_duplicate_members) ... ok
+test_archive_verifier_rejects_path_traversal (__main__.AndroidSourcePackagerTests.test_archive_verifier_rejects_path_traversal) ... ok
+test_archive_verifier_rejects_symbolic_links (__main__.AndroidSourcePackagerTests.test_archive_verifier_rejects_symbolic_links) ... ok
+test_corrupt_server_manifest_is_rejected (__main__.AndroidSourcePackagerTests.test_corrupt_server_manifest_is_rejected) ... ok
+test_private_and_generated_files_are_excluded (__main__.AndroidSourcePackagerTests.test_private_and_generated_files_are_excluded) ... ok
+test_source_zip_is_reproducible_and_preserves_executable_wrapper (__main__.AndroidSourcePackagerTests.test_source_zip_is_reproducible_and_preserves_executable_wrapper) ... ok
+test_symlink_is_rejected (__main__.AndroidSourcePackagerTests.test_symlink_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.025s
+
+OK
+== test_phase9_release_readiness.py ==
+PASS: Android release name and code are 0.31.0-major-scoring / 31
+PASS: MainActivity registration advertises Phase 9 identity
+PASS: About and Settings display Phase 9 identity
+PASS: Room schema is 12 and preserves the full migration chain
+PASS: Minimum Android API remains 26
+PASS: Compile SDK 37 and target SDK 36 remain explicit
+PASS: Gradle wrapper remains pinned to 9.7.0
+PASS: Android Gradle Plugin remains pinned at 9.3.1
+PASS: README describes the current release
+PASS: First-open guide identifies the Phase 9 source
+PASS: Source packager uses fixed timestamps and sorted entries
+PASS: Source packager excludes local files, caches, databases and secrets
+PASS: Source packager verifies embedded Server SHA and ZIP CRC
+PASS: Source packager preserves Gradle wrapper executable flag
+PASS: Validation runner includes Phase 9 tests
+PASS: CI has a dedicated source-package job
+PASS: CI uploads source ZIP, checksum and manifest
+PASS: CI uploads Android unit test evidence
+PASS: API 26 and API 36 emulator jobs remain configured
+PASS: Bundled Server job installs declared requirements and runs native pytest
+PASS: CI has read-only contents permission and bounded concurrency
+PASS: Bundled Server package metadata remains consistent
+PASS: Android and Server sync release gates remain disabled in manifest
+PASS: Bundled Server size and SHA match package manifest
+PASS: Bundled Server ZIP CRC is valid
+PASS: Bundled Server release gate remains disabled
+
+Major scoring release readiness: 26/26 checks passed
+== test_major_scoring_contract.py ==
+PASS: 48-player elimination scale maps 48→1 through 1→48
+PASS: Each kill contributes one point
+PASS: Booyah contributes exactly two points
+PASS: Booyah is restricted to elimination number 1
+PASS: Total points are calculated from elimination, kills and Booyah only
+PASS: Only current scoring version 2 is active for new matches
+PASS: Historical weighted records remain read-only and are not recalculated
+PASS: Equal total points share the same rank
+PASS: Final match requires all 48 unique elimination numbers
+PASS: Final match requires exactly one Booyah winner at elimination 1
+PASS: Room migration 9→10 adds scoring version and elimination number non-destructively
+PASS: New report model contains current fields, not old weighted metrics
+PASS: Report validator enforces 48 elimination numbers and scoring arithmetic
+PASS: Current CSV schema exports only kills, elimination number and Booyah
+PASS: Backup continues to support legacy schemas 7–11 and current 12
+PASS: Backup restore keeps old metrics only in historical records
+PASS: Both Android and Server record-sync gates stay disabled
+PASS: Current UI/report has no retired or financial labels (app/src/main/java/com/zulfiqaresports/app/ui/screens/RecordReviewScreen.kt)
+PASS: Current UI/report has no retired or financial labels (app/src/main/java/com/zulfiqaresports/app/ui/screens/ScoringRulesScreen.kt)
+PASS: Current UI/report has no retired or financial labels (app/src/main/java/com/zulfiqaresports/app/ui/screens/SettingsScreen.kt)
+PASS: Current UI/report has no retired or financial labels (app/src/main/java/com/zulfiqaresports/app/ui/screens/PrivacySecurityScreen.kt)
+PASS: Current UI/report has no retired or financial labels (app/src/main/java/com/zulfiqaresports/app/ui/screens/LoneWolfMatchResultScreen.kt)
+PASS: Current UI/report has no retired or financial labels (app/src/main/java/com/zulfiqaresports/app/ui/screens/PlayersScreen.kt)
+PASS: Current UI/report has no retired or financial labels (app/src/main/java/com/zulfiqaresports/app/ui/screens/RecordEditorScreen.kt)
+PASS: Current UI/report has no retired or financial labels (app/src/main/java/com/zulfiqaresports/app/ui/screens/FeatureManagementScreen.kt)
+PASS: Current UI/report has no retired or financial labels (app/src/main/java/com/zulfiqaresports/app/ui/screens/BulkStatisticsScreen.kt)
+PASS: Current UI/report has no retired or financial labels (app/src/main/java/com/zulfiqaresports/app/ui/screens/MoreScreen.kt)
+PASS: Current UI/report has no retired or financial labels (app/src/main/java/com/zulfiqaresports/app/ui/screens/CsMatchResultScreen.kt)
+PASS: Current UI/report has no retired or financial labels (app/src/main/java/com/zulfiqaresports/app/ui/screens/LoneWolfTeamRankingScreen.kt)
+PASS: Current UI/report has no retired or financial labels (app/src/main/java/com/zulfiqaresports/app/ui/screens/ResultsScreen.kt)
+PASS: Current UI/report has no retired or financial labels (app/src/main/java/com/zulfiqaresports/app/ui/screens/BrTeamMatchStatisticsScreen.kt)
+PASS: Current UI/report has no retired or financial labels (app/src/main/java/com/zulfiqaresports/app/ui/screens/RecordsScreen.kt)
+PASS: Current UI/report has no retired or financial labels (app/src/main/java/com/zulfiqaresports/app/ui/screens/LocalStorageScreen.kt)
+PASS: Current UI/report has no retired or financial labels (app/src/main/java/com/zulfiqaresports/app/ui/screens/PlayerProfileScreen.kt)
+PASS: Current UI/report has no retired or financial labels (app/src/main/java/com/zulfiqaresports/app/ui/screens/ServerConnectionScreen.kt)
+PASS: Current UI/report has no retired or financial labels (app/src/main/java/com/zulfiqaresports/app/ui/screens/AppPreferencesScreen.kt)
+PASS: Current UI/report has no retired or financial labels (app/src/main/java/com/zulfiqaresports/app/ui/screens/SettingsComponents.kt)
+PASS: Current UI/report has no retired or financial labels (app/src/main/java/com/zulfiqaresports/app/ui/screens/MatchStatisticsScreen.kt)
+PASS: Current UI/report has no retired or financial labels (app/src/main/java/com/zulfiqaresports/app/ui/screens/BrTeamRankingScreen.kt)
+PASS: Current UI/report has no retired or financial labels (app/src/main/java/com/zulfiqaresports/app/ui/screens/CsTeamRankingScreen.kt)
+PASS: Current UI/report has no retired or financial labels (app/src/main/java/com/zulfiqaresports/app/ui/screens/RecordRankingScreen.kt)
+PASS: Current UI/report has no retired or financial labels (app/src/main/java/com/zulfiqaresports/app/ui/screens/AboutScreen.kt)
+PASS: Current UI/report has no retired or financial labels (app/src/main/java/com/zulfiqaresports/app/ui/screens/HomeScreen.kt)
+PASS: Current UI/report has no retired or financial labels (app/src/main/java/com/zulfiqaresports/app/ui/screens/CsvImportPreviewScreen.kt)
+PASS: Current UI/report has no retired or financial labels (app/src/main/java/com/zulfiqaresports/app/ui/screens/NewRecordScreen.kt)
+PASS: Current UI/report has no retired or financial labels (app/src/main/java/com/zulfiqaresports/app/ui/components/ZfqDesignSystem.kt)
+PASS: Current UI/report has no retired or financial labels (app/src/main/java/com/zulfiqaresports/app/ui/components/UiPieces.kt)
+PASS: Current UI/report has no retired or financial labels (app/src/main/java/com/zulfiqaresports/app/ui/components/AppChrome.kt)
+PASS: Current UI/report has no retired or financial labels (app/src/main/java/com/zulfiqaresports/app/ui/theme/Color.kt)
+PASS: Current UI/report has no retired or financial labels (app/src/main/java/com/zulfiqaresports/app/ui/theme/DesignTokens.kt)
+PASS: Current UI/report has no retired or financial labels (app/src/main/java/com/zulfiqaresports/app/ui/theme/Theme.kt)
+PASS: Current UI/report has no retired or financial labels (app/src/main/java/com/zulfiqaresports/app/ui/records/RecordWorkflowViewModel.kt)
+PASS: Current UI/report has no retired or financial labels (app/src/main/java/com/zulfiqaresports/app/ui/players/PlayerRegistryViewModel.kt)
+PASS: Current UI/report has no retired or financial labels (app/src/main/java/com/zulfiqaresports/app/ui/navigation/NavigationStack.kt)
+PASS: Current UI/report has no retired or financial labels (app/src/main/java/com/zulfiqaresports/app/results/ui/ResultsScreen.kt)
+PASS: Current UI/report has no retired or financial labels (app/src/main/java/com/zulfiqaresports/app/results/ui/BrTeamResultsScreen.kt)
+PASS: Current UI/report has no retired or financial labels (app/src/main/java/com/zulfiqaresports/app/results/ui/CsTeamResultsScreen.kt)
+PASS: Current UI/report has no retired or financial labels (app/src/main/java/com/zulfiqaresports/app/results/model/ResultReport.kt)
+PASS: Current UI/report has no retired or financial labels (app/src/main/java/com/zulfiqaresports/app/results/render/ResultPngRenderer.kt)
+PASS: Current UI/report has no retired or financial labels (app/src/main/java/com/zulfiqaresports/app/results/render/ResultPdfRenderer.kt)
+
+Major scoring contract: 60/60 checks passed

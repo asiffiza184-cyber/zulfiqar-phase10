@@ -1,0 +1,81 @@
+{
+  "product": "ZULFIQAR E SPORTS",
+  "check": "Android build environment preflight",
+  "requirements": {
+    "javaMajor": 17,
+    "compileApi": 37,
+    "buildTools": "36.0.0",
+    "gradle": "9.7.0"
+  },
+  "checks": [
+    {
+      "name": "JDK 17",
+      "passed": false,
+      "required": true,
+      "detail": "openjdk version \"21.0.12.1\" 2026-08-18; detected major=21"
+    },
+    {
+      "name": "JAVA_HOME or PATH Java",
+      "passed": true,
+      "required": true,
+      "detail": "/usr/bin/java"
+    },
+    {
+      "name": "Android SDK root",
+      "passed": false,
+      "required": true,
+      "detail": "ANDROID_SDK_ROOT / ANDROID_HOME is not set"
+    },
+    {
+      "name": "Android SDK Platform 37",
+      "passed": false,
+      "required": true,
+      "detail": "Android SDK root unavailable"
+    },
+    {
+      "name": "Android Build Tools 36.0.0",
+      "passed": false,
+      "required": true,
+      "detail": "Android SDK root unavailable"
+    },
+    {
+      "name": "Android platform-tools (adb)",
+      "passed": false,
+      "required": false,
+      "detail": "Android SDK root unavailable"
+    },
+    {
+      "name": "Gradle wrapper",
+      "passed": true,
+      "required": true,
+      "detail": "/mnt/data/zfq_phase10_work/ZULFIQAR-E-SPORTS-ANDROID/gradlew; executable=True"
+    },
+    {
+      "name": "Gradle wrapper pinned to 9.7.0",
+      "passed": true,
+      "required": true,
+      "detail": "/mnt/data/zfq_phase10_work/ZULFIQAR-E-SPORTS-ANDROID/gradle/wrapper/gradle-wrapper.properties"
+    },
+    {
+      "name": "Gradle distribution cache",
+      "passed": false,
+      "required": false,
+      "detail": "/home/oai/.gradle/wrapper/dists/gradle-9.7.0-bin"
+    },
+    {
+      "name": "Connected Android device",
+      "passed": false,
+      "required": false,
+      "detail": "No adb device/emulator currently connected"
+    }
+  ],
+  "requiredChecksPassed": false,
+  "failedRequiredChecks": [
+    "JDK 17",
+    "Android SDK root",
+    "Android SDK Platform 37",
+    "Android Build Tools 36.0.0"
+  ],
+  "connectedDevices": [],
+  "scope": "Build-tool availability only; does not claim compilation or device behavior."
+}

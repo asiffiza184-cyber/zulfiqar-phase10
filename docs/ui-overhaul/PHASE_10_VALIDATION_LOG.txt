@@ -1,0 +1,63 @@
+ZULFIQAR E SPORTS — PHASE 10 VALIDATION LOG
+===========================================
+
+BUILD PREFLIGHT
+---------------
+Exit code: 2 (expected stop before Gradle)
+- OpenJDK 21.0.12.1 detected; project requires JDK 17.
+- ANDROID_HOME / ANDROID_SDK_ROOT not set.
+- Android SDK Platform 37 absent.
+- Build Tools 36.0.0 / aapt absent.
+- adb and connected device/emulator absent.
+- Gradle wrapper 9.7.0 exists and is executable.
+- Gradle distribution is not cached; services.gradle.org DNS resolution failed.
+
+APK BUILD
+---------
+Not run: build helper stopped at preflight. No APK generated.
+
+PASSED COMPONENT VALIDATION GROUPS
+----------------------------------
+Phase 10 build pipeline: 16/16
+Phase 9 release readiness: 26/26
+Phase 5 integrated CI: 16/16
+Phase 6 release CI: 15/15
+Phase 7 emulator CI: 12/12
+Phase 8 backup runtime CI: 19/19
+BR team slots: 17/17
+CS integration: 30/30
+Lone Wolf integration: 28/28
+Kotlin Lone Wolf harness: 34 assertions
+Branding/UI: 37/37
+Database backup runtime: 29/29
+Phase 8 performance/features: 16/16
+Server package bundle: 16/16
+Server connection: 9/9
+Device authorization: 24/24
+Server ledger integrity: 12/12
+Android contract parity: 4/4
+APK verifier: 5/5
+UI stability/assets: 20/20
+Design system: 10/10
+Navigation: 27 destinations
+Source packager: 7/7
+Major scoring contract: 60/60
+Workflow YAML parse: passed
+
+EXECUTION NOTE
+--------------
+The umbrella validation runner exceeded its tool execution-time limit when run continuously. Component suites were continued in smaller batches and passed individually; no single uninterrupted full-run exit code is claimed.
+
+HOSTED / DEVICE TESTING
+----------------------
+GitHub Actions workflow updated but not remotely triggered or observed.
+API 26, API 27 and API 36 emulator jobs are configured but not executed here.
+Physical-device testing not performed.
+
+GRADLE WRAPPER ATTEMPT
+----------------------
+Command: ./gradlew --version
+Result: exit code 1
+Cause: java.net.UnknownHostException: services.gradle.org while downloading Gradle 9.7.0.
+
+The complete stack trace is preserved in PHASE_10_LOCAL_BUILD_ATTEMPT.txt.
