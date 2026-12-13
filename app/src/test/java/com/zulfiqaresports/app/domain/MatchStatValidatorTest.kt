@@ -14,7 +14,7 @@ class MatchStatValidatorTest {
         MatchStatValidator.requireDamage(MatchStatValidator.MAX_DAMAGE)
         MatchStatValidator.requireSurvivalSeconds(0)
         MatchStatValidator.requireSurvivalSeconds(MatchStatValidator.MAX_SURVIVAL_SECONDS)
-        assertTrue(MatchStatValidator.isValid(999, 999_999, 86_400))
+        assertTrue(MatchStatValidator.isValid(999, 48))
     }
 
     @Test
@@ -25,11 +25,11 @@ class MatchStatValidatorTest {
         assertThrows(IllegalArgumentException::class.java) { MatchStatValidator.requireDamage(1_000_000) }
         assertThrows(IllegalArgumentException::class.java) { MatchStatValidator.requireSurvivalSeconds(-1) }
         assertThrows(IllegalArgumentException::class.java) { MatchStatValidator.requireSurvivalSeconds(86_401) }
-        assertFalse(MatchStatValidator.isValid(-1, 100, 100))
+        assertFalse(MatchStatValidator.isValid(-1, 100))
     }
 
     @Test
     fun nullValuesRemainValidForPartiallyEnteredForms() {
-        assertTrue(MatchStatValidator.isValid(null, null, null))
+        assertTrue(MatchStatValidator.isValid(null, null))
     }
 }
