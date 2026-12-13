@@ -24,3 +24,17 @@ object ZfqColors {
     val Error = Color(0xFFFF6678)
     val Info = Color(0xFF82B8E8)
 }
+
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.TextFieldColors
+import androidx.compose.runtime.Composable
+
+@Composable
+fun playerFieldColors(): TextFieldColors = OutlinedTextFieldDefaults.colors(
+    focusedBorderColor = ZfqColors.Gold,
+    unfocusedBorderColor = ZfqColors.Border,
+    focusedLabelColor = ZfqColors.Gold,
+    cursorColor = ZfqColors.Gold,
+    focusedTextColor = ZfqColors.Text,
+    unfocusedTextColor = ZfqColors.Text
+)

@@ -57,6 +57,7 @@ import com.zulfiqaresports.app.ui.components.SurfaceCard
 import com.zulfiqaresports.app.ui.players.PlayerRegistryViewModel
 import com.zulfiqaresports.app.settings.AppPreferenceStore
 import com.zulfiqaresports.app.ui.theme.ZfqColors
+import com.zulfiqaresports.app.ui.theme.playerFieldColors
 
 @Composable
 fun PlayersScreen(
