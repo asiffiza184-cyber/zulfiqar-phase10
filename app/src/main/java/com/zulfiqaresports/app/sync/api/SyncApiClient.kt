@@ -41,7 +41,7 @@ class SyncApiClient(
 
     suspend fun push(deviceId: String, changes: List<SyncChange>): SyncPushResult = withContext(Dispatchers.IO) {
         SyncContractPolicy.validatePush(deviceId, changes)
-        require(deviceId == this.deviceId) { "Sync push device ID does not match this installation" }
+        require(deviceId == this@SyncApiClient.deviceId) { "Sync push device ID does not match this installation" }
         val body = JSONObject()
             .put("contractVersion", ZFQ_DATA_CONTRACT_VERSION)
             .put("deviceId", deviceId).put("changes", JSONArray().apply {
