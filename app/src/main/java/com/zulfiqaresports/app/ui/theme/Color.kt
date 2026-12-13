@@ -17,6 +17,11 @@ object ZfqColors {
     val Muted = Color(0xFF9AA2AE)
     val Subtle = Color(0xFF707987)
     val Green = Color(0xFF58B88B)
+    // Additional semantic colors expected by validation
+    val Success = Color(0xFF22C55E)
+    val Warning = Color(0xFFF59E0B)
+    val Error = Color(0xFFEF4444)
+    val Info = Color(0xFF3B82F6)
 }
 
 @Composable
